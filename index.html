@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parrilla de participación · Ibérica SimRacing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+</head>
+<body>
+  <div class="checker-strip" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Ibérica SimRacing · Temporada</p>
+      <h1>Parrilla de <span>participación</span></h1>
+      <p class="sub">Clasificación de pilotos por carreras disputadas</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main>
+    <section class="pitwall">
+      <div class="panel">
+        <h2><span class="num">01</span> Registrar carrera</h2>
+        <p class="hint">Marca los pilotos que han corrido. Suma 1 carrera a cada uno y 1 al total de la temporada.</p>
+        <form id="raceForm">
+          <label>Fecha de la carrera
+            <input type="date" id="raceDate" required>
+          </label>
+          <input type="search" id="raceFilter" placeholder="Filtrar pilotos…" autocomplete="off">
+          <div class="picker" id="racePicker"></div>
+          <div class="row">
+            <span id="raceCount" class="badge">0 seleccionados</span>
+            <button type="submit" class="btn btn-go">🏁 Registrar carrera</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2><span class="num">02</span> Nuevo piloto</h2>
+        <p class="hint">Añade un piloto que no está en la parrilla.</p>
+        <form id="playerForm">
+          <label>Apellido del piloto
+            <input type="text" id="pName" required maxlength="60" placeholder="Apellido (last_name), ej. Garcia#12">
+          </label>
+          <label>ID de jugador (Steam ID, opcional)
+            <input type="text" id="pId" maxlength="30" placeholder="7656119…">
+          </label>
+          <div class="grid2">
+            <label>Carreras
+              <input type="number" id="pRaces" min="0" value="1" required>
+            </label>
+            <label>Primera carrera
+              <input type="date" id="pFirst">
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" id="pAddTotal"> Sumar también estas carreras al total de la temporada</label>
+          <button type="submit" class="btn btn-go">➕ Añadir a la parrilla</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel board">
+      <div class="board-head">
+        <h2><span class="num">03</span> Clasificación</h2>
+        <div class="tools">
+          <input type="search" id="tableFilter" placeholder="Buscar piloto…" autocomplete="off">
+          <button class="btn" id="exportBtn" title="Descargar CSV">⬇ Exportar CSV</button>
+          <label class="btn" title="Cargar CSV">⬆ Importar CSV<input type="file" id="importFile" accept=".csv,text/csv" hidden></label>
+          <button class="btn btn-ghost" id="resetBtn" title="Volver a los datos iniciales">↺ Restaurar</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pos.</th>
+              <th>Piloto</th>
+              <th class="num-col">Carreras</th>
+              <th class="bar-col">Participación</th>
+              <th>Primera</th>
+              <th>Última</th>
+              <th class="act-col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="footnote">Los cambios se guardan en este navegador. Exporta el CSV para guardar una copia o compartirla.</p>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm">
+      <h3>Editar piloto</h3>
+      <label>Nombre <input type="text" id="eName" required maxlength="60"></label>
+      <label>ID de jugador <input type="text" id="eId" maxlength="30"></label>
+      <div class="grid2">
+        <label>Carreras <input type="number" id="eRaces" min="0" required></label>
+        <span></span>
+        <label>Primera carrera <input type="date" id="eFirst"></label>
+        <label>Última carrera <input type="date" id="eLast"></label>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-danger" id="eDelete">🗑 Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="eCancel">Cancelar</button>
+        <button type="submit" class="btn btn-go" value="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="checker-strip" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
